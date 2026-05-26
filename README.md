@@ -35,10 +35,6 @@ We accept secure payments through Paystack (cards, bank transfers, USSD). Client
 - Online Course Platforms: Pearson, MyLab Math, MyLab Statistics, Aleks, WebAssign, Hawkes Learning, Edgenuity, MyOpenMath, Connect Math, McGraw Hill, Wiley Plus
 - Academic Writing: Essays, dissertations, research papers, discussion posts
 
-## Contact
-
-- WhatsApp: (480) 480-3394
-- Email: elitexamsconsultants@gmail.com
 
 ## Integrity Statement
 
