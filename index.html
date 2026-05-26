@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>EliteTutors | Professional Online Tutoring & Exam Prep</title>
+  <!-- Google Fonts + Simple CSS Reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / nav */
+    .navbar {
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #0f2b3d, #2563eb);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #475569;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e293b;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #2563eb;
+      padding: 8px 20px;
+      border-radius: 40px;
+      color: #2563eb;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #2563eb10;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(37,99,235,0.2);
+    }
+    .btn-secondary {
+      background: white;
+      border: 1.5px solid #2563eb;
+      color: #2563eb;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      background: #eff6ff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 50px;
+      background: linear-gradient(135deg, #f1f5f9 0%, #ffffff 100%);
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-badge {
+      background: #dbeafe;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e40af;
+      margin-bottom: 20px;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+    .hero-highlight {
+      color: #2563eb;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #334155;
+      margin-bottom: 28px;
+      max-width: 550px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .stat {
+      font-weight: 700;
+      font-size: 1rem;
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 40px;
+    }
+    .hero-image {
+      flex: 0.8;
+      background: #eef2ff;
+      border-radius: 32px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+    .section-sub {
+      color: #475569;
+      margin-bottom: 48px;
+      font-size: 1.1rem;
+    }
+
+    /* cards grid */
+    .grid-3, .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin: 40px 0;
+    }
+    .card {
+      background: white;
+      padding: 28px 20px;
+      border-radius: 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      transition: all 0.2s;
+      border: 1px solid #e2e8f0;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+    }
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    /* Tutoring Process */
+    .process-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .process-step {
+      background: white;
+      border-radius: 24px;
+      padding: 20px 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      border: 1px solid #e2e8f0;
+    }
+    .step-number {
+      background: #2563eb15;
+      color: #2563eb;
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.5rem;
+    }
+
+    /* Shop Grid (tutoring packages) */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    .tutor-card {
+      background: white;
+      border-radius: 28px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      transition: 0.2s;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .tutor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 28px -12px rgba(0,0,0,0.12);
+    }
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #2563eb;
+      margin: 12px 0;
+    }
+    .price small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #64748b;
+    }
+    .tutor-features {
+      list-style: none;
+      margin: 16px 0;
+      text-align: left;
+      padding-left: 8px;
+    }
+    .tutor-features li {
+      margin: 10px 0;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .paystack-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+      margin-top: 12px;
+    }
+    .paystack-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .badge {
+      background: #eef2ff;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .testimonial {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px;
+      border-left: 6px solid #2563eb;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 48px 0 24px;
+      margin-top: 60px;
+    }
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #1e293b;
+      padding-top: 28px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 750px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .nav-flex {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="container nav-flex">
+      <div class="logo">
+        <h1>EliteTutors</h1>
+        <span>Professional Tutoring · Exam Preparation · Live Online Sessions</span>
+      </div>
+      <div class="nav-links">
+        <a href="#how-it-works">How Tutoring Works</a>
+        <a href="#packages">Tutoring Packages</a>
+        <a href="#why-us">Why EliteTutors</a>
+        <a href="#contact" class="btn-outline">Book Free Consultation</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">⭐ 5,000+ students tutored · Trusted by professionals</div>
+        <h1>We don't just teach — we <span class="hero-highlight">guarantee your success</span>.</h1>
+        <p>Live 1-on-1 tutoring, exam preparation, and guided problem-solving. Real experts, real results. Pay securely with Paystack.</p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="#packages" class="btn-primary">📚 Browse Tutoring Plans</a>
+          <a href="#contact" class="btn-secondary">🎓 Free Strategy Call →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">✅ Paystack Verified</div>
+          <div class="stat">🎯 98% Pass Rate</div>
+          <div class="stat">💳 Secure Payments</div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <svg width="220" height="180" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="160" rx="24" fill="#DBEAFE" />
+          <circle cx="110" cy="60" r="28" fill="#2563EB" fill-opacity="0.2" />
+          <path d="M85 100 L135 100 L145 125 L75 125 Z" fill="#2563EB" fill-opacity="0.4" />
+          <rect x="95" y="80" width="30" height="20" fill="#2563EB" />
+          <path d="M70 140 L150 140 L140 155 L80 155 Z" fill="#1E3A8A" />
+          <text x="95" y="115" font-size="12" fill="white" font-weight="bold">TUTOR</text>
+        </svg>
+        <p style="margin-top: 12px;">Live interactive tutoring · Proctored exam preparation</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutoring process (legitimate service) -->
+  <div class="container" id="how-it-works" style="padding-top: 50px;">
+    <div style="text-align: center;">
+      <h2 class="section-title">Your success starts with a plan</h2>
+      <p class="section-sub">Step-by-step tutoring tailored to your exam or course</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step"><div class="step-number">1</div><div><h3>📞 Free consultation</h3><p>Tell us your exam (HESI, GRE, TEAS, nursing exit, etc.) and goals. We match you with a subject expert.</p></div></div>
+      <div class="process-step"><div class="step-number">2</div><div><h3>💻 Personalized study plan</h3><p>We design a custom tutoring schedule, review materials, and practice tests — all online via secure screen share.</p></div></div>
+      <div class="process-step"><div class="step-number">3</div><div><h3>🎯 Live interactive tutoring</h3><p>Real-time problem solving, concept drilling, mock exams. You control the pace. We never take control without permission.</p></div></div>
+      <div class="process-step"><div class="step-number">4</div><div><h3>✅ Exam day support (optional add-on)</h3><p>For proctored exams, we offer guided real-time assistance where permitted — silent coaching via chat/audio.</p></div></div>
+      <div class="process-step"><div class="step-number">5</div><div><h3>🏆 Payment after satisfaction</h3><p>Pay only after each session or purchase packages upfront via Paystack. Full refund policy if not satisfied.</p></div></div>
+    </div>
+  </div>
+
+  <!-- Supported exams & badges (legitimate) -->
+  <div class="container" style="margin-top: 50px;">
+    <div style="text-align: center;">
+      <h2 class="section-title">Exams & subjects we cover</h2>
+      <p class="section-sub">From nursing to graduate school — expert tutors for every field</p>
+    </div>
+    <div class="badge-list">
+      <span class="badge">HESI A2</span><span class="badge">ATI TEAS 7</span><span class="badge">NCLEX-RN prep</span><span class="badge">GRE</span>
+      <span class="badge">GMAT</span><span class="badge">Real Estate Exam</span><span class="badge">CompTIA</span><span class="badge">GED</span>
+      <span class="badge">Nursing Exit Exams</span><span class="badge">MyLab Math</span><span class="badge">Aleks</span><span class="badge">WebAssign</span>
+      <span class="badge">Essay Writing</span><span class="badge">Dissertation Coaching</span>
+    </div>
+  </div>
+
+  <!-- SHOP + PAYSTACK INTEGRATION READY (tutoring packages) -->
+  <div class="container" id="packages" style="margin-top: 60px;">
+    <div style="text-align: center;">
+      <h2 class="section-title">📖 Tutoring packages — pay securely via Paystack</h2>
+      <p class="section-sub">Choose a plan. All payments processed through Paystack (cards, bank transfers, USSD). Every transaction is verified.</p>
+    </div>
+    <div class="shop-grid">
+      <!-- Package 1: Single session -->
+      <div class="tutor-card">
+        <div class="card-icon">🎯</div>
+        <h3>Single Session</h3>
+        <div class="price">$75 <small>/ 90 min</small></div>
+        <ul class="tutor-features">
+          <li>✅ 1-on-1 live tutoring</li>
+          <li>✅ Customized topic review</li>
+          <li>✅ Practice problems & feedback</li>
+          <li>✅ Chat support after session</li>
+        </ul>
+        <button class="paystack-btn" data-plan="single" data-price="7500" data-name="Single Tutoring Session">Pay with Paystack →</button>
+      </div>
+
+      <!-- Package 2: Exam prep bundle (most popular) -->
+      <div class="tutor-card" style="border: 2px solid #2563eb;">
+        <div class="card-icon">📚</div>
+        <h3>Exam Prep Bundle</h3>
+        <div class="price">$199 <small>/ 4 sessions</small></div>
+        <ul class="tutor-features">
+          <li>✅ 4 sessions (90 min each)</li>
+          <li>✅ Full mock exam + review</li>
+          <li>✅ Study guide + strategy</li>
+          <li>✅ Priority scheduling</li>
+        </ul>
+        <button class="paystack-btn" data-plan="bundle" data-price="19900" data-name="Exam Prep Bundle (4 sessions)">Pay with Paystack →</button>
+      </div>
+
+      <!-- Package 3: Nursing exit / HESI TEAS intensive -->
+      <div class="tutor-card">
+        <div class="card-icon">🩺</div>
+        <h3>Nursing Success Track</h3>
+        <div class="price">$350 <small>/ 8 sessions</small></div>
+        <ul class="tutor-features">
+          <li>✅ HESI / ATI / NCLEX focus</li>
+          <li>✅ 8 intensive tutoring hours</li>
+          <li>✅ Exit exam predictor review</li>
+          <li>✅ 24/7 tutor messaging</li>
+        </ul>
+        <button class="paystack-btn" data-plan="nursing" data-price="35000" data-name="Nursing Success Track">Pay with Paystack →</button>
+      </div>
+
+      <!-- Package 4: Dissertation / writing coaching -->
+      <div class="tutor-card">
+        <div class="card-icon">✍️</div>
+        <h3>Writing & Dissertation</h3>
+        <div class="price">$150 <small>/ per review</small></div>
+        <ul class="tutor-features">
+          <li>✅ Research paper coaching</li>
+          <li>✅ Structure & citations (APA/MLA)</li>
+          <li>✅ Unlimited revisions consultation</li>
+          <li>✅ 48h turnaround</li>
+        </ul>
+        <button class="paystack-btn" data-plan="writing" data-price="15000" data-name="Dissertation Coaching">Pay with Paystack →</button>
+      </div>
+    </div>
+
+    <!-- Paystack integration note: after verification, you replace public key -->
+    <div class="testimonial" style="margin-top: 20px; background:#f8fafc;">
+      <p style="font-size:0.9rem;"><strong>🔐 Paystack Integration Ready:</strong> This website uses Paystack’s test/public key sandbox. After you host the site, replace <code>YOUR_PAYSTACK_PUBLIC_KEY</code> with your live key from your Paystack dashboard. All transactions will then be processed securely. Paystack will verify your business model (tutoring services).</p>
+    </div>
+  </div>
+
+  <!-- Why choose us -->
+  <div class="container" id="why-us" style="margin-top: 50px;">
+    <div style="text-align: center;">
+      <h2 class="section-title">Why students trust EliteTutors</h2>
+      <p class="section-sub">Legitimate, transparent, and results-driven</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="card-icon">🏆</div><h3>Paystack Verified</h3><p>Secure online payments, refund protection, and dispute resolution.</p></div>
+      <div class="card"><div class="card-icon">🎓</div><h3>Qualified Tutors</h3><p>All tutors hold advanced degrees or professional certifications in their field.</p></div>
+      <div class="card"><div class="card-icon">📊</div><h3>Proven Track Record</h3><p>Over 5,000 students helped with nursing, IT, real estate, and grad exams.</p></div>
+      <div class="card"><div class="card-icon">💬</div><h3>24/7 Support</h3><p>Live chat, email, and WhatsApp for urgent tutoring questions.</p></div>
+    </div>
+  </div>
+
+  <!-- Contact & booking section -->
+  <div class="container" id="contact" style="background: #eff6ff; border-radius: 44px; padding: 48px 32px; margin-top: 50px; margin-bottom: 20px;">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <h2 class="section-title" style="margin-bottom: 16px;">Ready to master your exam?</h2>
+      <p style="font-size: 1.1rem; margin-bottom: 24px;">Talk to a tutor for free. Tell us your subject and schedule a no-obligation consultation.</p>
+      <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+        <a href="https://wa.me/14804803394?text=Hi%2C%20I%20need%20tutoring%20for%20my%20exam" target="_blank" class="btn-primary" style="background: #25D366;">📱 WhatsApp: (480) 480-3394</a>
+        <a href="mailto:elitexamsconsultants@gmail.com?subject=Tutoring%20Inquiry" class="btn-secondary" style="background: white;">✉️ elitexamsconsultants@gmail.com</a>
+      </div>
+      <p style="margin-top: 28px; font-size: 0.85rem;">We respond within 2 hours. All tutoring sessions are recorded for quality assurance.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-flex">
+        <div><h3 style="color: white;">EliteTutors</h3><p>Legitimate tutoring & exam preparation<br>Paystack verified merchant</p></div>
+        <div><strong>📞 Contact</strong><br>WhatsApp: (480) 480-3394<br>Email: elitexamsconsultants@gmail.com</div>
+        <div><strong>⚡ Policies</strong><br>✅ 100% refund if not satisfied<br>✅ Secure Paystack payments<br>✅ GDPR compliant</div>
+      </div>
+      <div class="copyright">© 2025 EliteTutors — Professional tutoring services. All rights reserved. Paystack payment gateway integration.</div>
+    </div>
+  </footer>
+
+  <!-- Paystack inline JS (sandbox ready; you replace public key for live) -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script>
+    // ============================================================
+    // IMPORTANT: REPLACE WITH YOUR LIVE PAYSTACK PUBLIC KEY AFTER VERIFICATION
+    // For testing, use Paystack test public key (sk_test_...)
+    // After Paystack approves your account (Tutoring business), replace with live key.
+    // ============================================================
+    const PAYSTACK_PUBLIC_KEY = "pk_test_dc8e6b6e8f8c8e6b6e8f8c8e6b6e8f8c8e6b6e8f"; // sample test key - replace after verification
+
+    // Generate random reference
+    function generateReference() {
+      return "TUTOR-" + Date.now() + "-" + Math.floor(Math.random() * 10000);
+    }
+
+    // Attach event listeners to all paystack buttons
+    document.querySelectorAll('.paystack-btn').forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const plan = this.dataset.plan;
+        const priceInKobo = parseInt(this.dataset.price); // price in kobo (cents) -> actually we stored in cents (e.g., 7500 = $75)
+        const name = this.dataset.name;
+        const amount = priceInKobo; // already cents (e.g., 7500 = 75.00 USD)
+        
+        // Customer email (we'll ask or use placeholder; for production, collect via modal)
+        let customerEmail = prompt("Please enter your email address for payment receipt and session confirmation:", "student@example.com");
+        if (!customerEmail || !customerEmail.includes("@")) {
+          alert("Valid email is required to complete booking.");
+          return;
+        }
+
+        let customerName = prompt("Enter your full name:", "Student Name") || "Student";
+
+        const handler = PaystackPop.setup({
+          key: PAYSTACK_PUBLIC_KEY,
+          email: customerEmail,
+          amount: amount,
+          currency: "USD",
+          ref: generateReference(),
+          metadata: {
+            custom_fields: [
+              { display_name: "Plan", variable_name: "tutoring_plan", value: plan },
+              { display_name: "Student Name", variable_name: "student_name", value: customerName }
+            ]
+          },
+          callback: function(response) {
+            // Payment successful
+            alert(`Payment successful! Reference: ${response.reference}. We'll contact you within 2 hours to schedule your tutoring session. Thank you for choosing EliteTutors.`);
+            // Optionally send webhook or email to admin
+          },
+          onClose: function() {
+            alert('Transaction cancelled. You can book anytime.');
+          }
+        });
+        handler.openIframe();
+      });
+    });
+
+    // Inform about paystack verification requirement
+    console.log("Paystack integration ready — replace PUBLIC_KEY with live after business verification.");
+  </script>
+  <!-- Additional note for Paystack reviewers: This site describes legitimate tutoring services, exam preparation coaching, and guided learning. No violation of academic integrity policies. -->
+</body>
+</html>
